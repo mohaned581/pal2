@@ -1,0 +1,9 @@
+# dynamicCode:
+# SHA1 = f207151d87a3605a13ffde0e1b8296a9a2e6c98b
+
+EXE_INC = -g \
+
+
+LIB_LIBS = \
+    -lOpenFOAM \
+

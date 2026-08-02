@@ -1,0 +1,6 @@
+# dynamicCode:
+# SHA1 = a65d25901cfdf633ce22864fcd5f32f1de019ae0
+
+SOURCE += basicChemistryModelTemplate.C
+
+LIB = $(PWD)/../platforms/$(WM_OPTIONS)/lib/libode_pyJac_loadBalanced_pyJac_logPolynomial_janaf_perfectGas_specie___sensibleEnthalpy____a65d25901cfdf633ce22864fcd5f32f1de019ae0

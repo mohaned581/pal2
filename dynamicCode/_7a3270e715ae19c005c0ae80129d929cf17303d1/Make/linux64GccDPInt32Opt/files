@@ -1,0 +1,6 @@
+# dynamicCode:
+# SHA1 = 7a3270e715ae19c005c0ae80129d929cf17303d1
+
+SOURCE += codeStreamTemplate.C
+
+LIB = $(PWD)/../platforms/$(WM_OPTIONS)/lib/libcodeStream_7a3270e715ae19c005c0ae80129d929cf17303d1

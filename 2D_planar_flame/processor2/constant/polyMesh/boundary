@@ -1,0 +1,93 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  10
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      binary;
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+8
+(
+    inlet
+    {
+        type            patch;
+        nFaces          100;
+        startFace       19800;
+    }
+    outlet
+    {
+        type            patch;
+        nFaces          0;
+        startFace       19900;
+    }
+    top
+    {
+        type            cyclic;
+        inGroups        List<word> 1(cyclic);
+        nFaces          0;
+        startFace       19900;
+        matchTolerance  0.0001;
+        neighbourPatch  bottom;
+        transformType   translational;
+        separation      (0 0.08063999999999999 0);
+    }
+    bottom
+    {
+        type            cyclic;
+        inGroups        List<word> 1(cyclic);
+        nFaces          0;
+        startFace       19900;
+        matchTolerance  0.0001;
+        neighbourPatch  top;
+        transformType   translational;
+        separation      (0 -0.08063999999999999 0);
+    }
+    empty
+    {
+        type            empty;
+        inGroups        List<word> 1(empty);
+        nFaces          20000;
+        startFace       19900;
+    }
+    procBoundary2to0
+    {
+        type            processor;
+        inGroups        List<word> 1(processor);
+        nFaces          100;
+        startFace       39900;
+        matchTolerance  0.0001;
+        myProcNo        2;
+        neighbProcNo    0;
+    }
+    procBoundary2to0throughtop
+    {
+        type            processorCyclic;
+        inGroups        List<word> 1(processorCyclic);
+        nFaces          100;
+        startFace       40000;
+        matchTolerance  0.0001;
+        myProcNo        2;
+        neighbProcNo    0;
+        referPatch      top;
+    }
+    procBoundary2to3
+    {
+        type            processor;
+        inGroups        List<word> 1(processor);
+        nFaces          100;
+        startFace       40100;
+        matchTolerance  0.0001;
+        myProcNo        2;
+        neighbProcNo    3;
+    }
+)
+
+// ************************************************************************* //
